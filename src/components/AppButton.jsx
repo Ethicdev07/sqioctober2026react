@@ -1,12 +1,40 @@
-import React from 'react'
+import React from "react";
 
-const AppButton = () => {
+const AppButton = ({
+  text,
+  textColor,
+  bgColor,
+  useBorder,
+  handleClick,
+  type,
+  disbaled,
+}) => {
   return (
-    <div style={{display:"flex", justifyContent: "center"}}>
+    <button
+      type={type ? type : "button"}
+      onClick={handleClick}
+      style={{
+        color: textColor ? textColor : "black",
+        backgroundColor: bgColor ? bgColor : "white",
+        borderRadius: useBorder ? useBorder : "1px solid white",
 
-        <button style={{color: "white", backgroundColor: "blue", padding: "12px 18px", border: "none", borderRadius:"5px"}}>click</button>
-    </div>
-  )
-}
+        ...style.button,
+      }}
 
-export default AppButton
+      disabled = {disbaled}
+    >
+      {text ? text : "blue"}
+    </button>
+  );
+};
+
+const style = {
+  button: {
+    padding: "14px 20px",
+    fontSize: "14px",
+    fontWeight: 500,
+    border: "none",
+  },
+};
+
+export default AppButton;

@@ -1,7 +1,29 @@
-import  React from 'react';
-import { Link } from "react-router-dom"
+import { Link, useNavigate } from "react-router-dom"
+
+import AppButton from "./AppButton";
+import { useAuth } from "../context/auth";
+
 
 const Nav = () => {
+
+    const navigate = useNavigate();
+    const { user, logout } = useAuth();
+
+
+
+    const handleSignup = ()=>{
+        navigate("/signup")
+    };
+
+    const handleLogin = ()=>{
+        navigate('/login')
+    }
+
+    const handleLogout = () => {
+        logout();
+        navigate("/", { replace: true });
+    };
+
   return (
     <>
     
@@ -23,9 +45,43 @@ const Nav = () => {
                     </ul>
                 </div>
 
-                <div style={{display: "flex", gap: "1em"}}>
-                    <button style={style.button}>Sign Up</button>
-                    <button style={{padding: '12px 18px', backgroundColor: 'aliceblue', border: "thin solid black", borderRadius: "5px", fontSize: "1.1em"}}>Login</button>
+                <div style={{display: "flex", gap: "1em", alignItems: "center"}}>
+                    {user ? (
+                        <div style={style.userProfile}>
+                            <span>Welcome {user.firstname}</span>
+                            <img
+                                src={user.profile_image || "/default-profile.svg"}
+                                alt={`${user.firstname}'s profile`}
+                                style={style.profileImage}
+                                onError={(event) => {
+                                    event.currentTarget.src = "/default-profile.svg";
+                                }}
+                            />
+                            <AppButton
+                                text="Logout"
+                                bgColor="#dc2626"
+                                useBorder="8px"
+                                textColor="white"
+                                handleClick={handleLogout}
+                            />
+                        </div>
+                    ) : (
+                        <>
+                            <AppButton
+                                text="signup"
+                                bgColor='blue'
+                                useBorder='8px'
+                                textColor='white'
+                                handleClick={handleSignup}
+                            />
+
+                            <AppButton
+                                text='login'
+                                useBorder="8px"
+                                handleClick={handleLogin}
+                            />
+                        </>
+                    )}
                 </div>
             </nav>
         </header>
@@ -46,6 +102,20 @@ const style = {
         justifyContent: "space-around",
         alignItems: "center",
         padding: "20px"
+    },
+    userProfile: {
+        display: "flex",
+        alignItems: "center",
+        gap: "10px",
+        fontWeight: 600,
+        color: "#0f172a",
+    },
+    profileImage: {
+        width: "42px",
+        height: "42px",
+        borderRadius: "50%",
+        objectFit: "cover",
+        border: "2px solid #2563eb",
     },
 
     button: {

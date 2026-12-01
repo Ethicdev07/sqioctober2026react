@@ -4,6 +4,8 @@ import React from 'react'
 import Nav from '../components/Nav';
 import Footer from '../components/Footer';
 
+import AppButton from "../components/AppButton"
+
 const LandingPage = () => {
   return (
     <>
@@ -15,7 +17,15 @@ const LandingPage = () => {
             <div>
                 <h1 style={{color: 'blue', fontSize: "3em", paddingBottom: '20px'}}>Welcome to Shopify</h1>
                 <p style={{textAlign: 'right', paddingBottom: '20px'}}>Where products are affordable...</p>
-                <button style={{cursor: 'pointer', padding: "10px 20px", backgroundColor: "orangered", border: "none", borderRadius: '5px', color: 'white', fontSize: '1.2em'}}>Buy Now!</button>
+                <AppButton
+                  text="Buy now"
+                  bgColor="orangered"
+                  useBorder='8px'
+                  textColor='white'
+                
+                
+                
+                />
             </div>
 
             <div>
